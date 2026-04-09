@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Anam Maria | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--bg:#faf9ff;--card:#fff;--text:#1a1830;--muted:#6b6882;--border:#e8e6f8}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);scroll-behavior:smooth}
+  nav{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(250,249,255,0.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 5%}
+  .nav-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:60px}
+  .logo{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:#534AB7;letter-spacing:1px}
+  .nav-links{display:flex;gap:22px;list-style:none}
+  .nav-links a{text-decoration:none;color:var(--muted);font-size:13px;font-weight:500;letter-spacing:.5px;transition:color .2s}
+  .nav-links a:hover{color:#534AB7}
+  .nav-badge{background:#EEEDFE;color:#534AB7;border:1px solid #AFA9EC;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:500}
+  section{padding:80px 5% 60px;max-width:1100px;margin:0 auto}
+  .sec-label{font-size:11px;font-weight:500;letter-spacing:2px;color:#7F77DD;text-transform:uppercase;margin-bottom:6px}
+  .divider{width:40px;height:3px;background:#7F77DD;border-radius:2px;margin-bottom:16px}
+  .sec-title{font-family:'Playfair Display',serif;font-size:clamp(24px,3.5vw,34px);font-weight:700;margin-bottom:10px;color:var(--text)}
+  .sec-subtitle{color:var(--muted);font-size:15px;font-weight:300;margin-bottom:44px;max-width:520px}
+  #hero{padding:140px 5% 80px;display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1100px;margin:0 auto}
+  .hero-tag{display:inline-block;background:#EEEDFE;color:#534AB7;border:1px solid #AFA9EC;border-radius:20px;padding:5px 16px;font-size:12px;font-weight:500;margin-bottom:18px;letter-spacing:.5px}
+  .hero-name{font-family:'Playfair Display',serif;font-size:clamp(36px,5vw,58px);font-weight:700;line-height:1.15;color:var(--text);margin-bottom:12px}
+  .hero-name span{color:#534AB7}
+  .hero-tagline{font-size:16px;color:var(--muted);margin-bottom:28px;font-weight:300;line-height:1.6}
+  .hero-btns{display:flex;gap:12px;flex-wrap:wrap}
+  .btn-primary{background:#534AB7;color:#fff;border:none;padding:12px 26px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .2s;display:inline-block}
+  .btn-primary:hover{background:#3C3489}
+  .btn-outline{background:transparent;color:#534AB7;border:1.5px solid #7F77DD;padding:11px 26px;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer;text-decoration:none;transition:all .2s;display:inline-block}
+  .btn-outline:hover{background:#EEEDFE}
+  .hero-visual{display:flex;justify-content:center;align-items:center}
+  .avatar-ring{width:260px;height:260px;border-radius:50%;border:3px solid #AFA9EC;display:flex;align-items:center;justify-content:center;position:relative}
+  .avatar-inner{width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#CECBF6,#EEEDFE);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:64px;font-weight:700;color:#534AB7}
+  .float-chip{position:absolute;background:var(--card);border:1px solid var(--border);border-radius:24px;padding:7px 14px;font-size:12px;font-weight:500;color:#3C3489}
+  .chip1{top:20px;right:-10px}
+  .chip2{bottom:30px;left:-20px}
+  .skills-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:16px}
+  .skill-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:22px 18px;text-align:center;transition:all .2s}
+  .skill-card:hover{border-color:#7F77DD;transform:translateY(-3px);box-shadow:0 6px 24px rgba(83,74,183,.1)}
+  .skill-icon{font-size:28px;margin-bottom:10px}
+  .skill-name{font-size:13px;font-weight:500;color:var(--text)}
+  .skill-level{font-size:11px;color:#7F77DD;margin-top:4px}
+  .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .project-card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:26px;transition:all .2s;display:flex;flex-direction:column;gap:10px}
+  .project-card:hover{border-color:#7F77DD;box-shadow:0 8px 28px rgba(83,74,183,.1);transform:translateY(-2px)}
+  .proj-type{font-size:11px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:#7F77DD}
+  .proj-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--text);line-height:1.4}
+  .proj-tool{display:inline-block;background:#EEEDFE;color:#534AB7;border:1px solid #CECBF6;border-radius:6px;padding:3px 10px;font-size:11px;font-weight:500;margin:2px}
+  .proj-bullets{padding-left:16px;margin:4px 0}
+  .proj-bullets li{font-size:13px;color:var(--muted);margin-bottom:5px;line-height:1.5}
+  .proj-links{display:flex;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--border);flex-wrap:wrap}
+  .proj-link{font-size:12px;color:#534AB7;text-decoration:none;font-weight:500;display:inline-flex;align-items:center;gap:5px;padding:7px 14px;border-radius:7px;border:1px solid #CECBF6;background:#EEEDFE;transition:all .2s}
+  .proj-link:hover{background:#534AB7;color:#fff;border-color:#534AB7}
+  .cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+  .cert-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:20px 22px;display:flex;align-items:flex-start;gap:14px;transition:all .2s}
+  .cert-card:hover{border-color:#7F77DD;box-shadow:0 4px 18px rgba(83,74,183,.08);transform:translateY(-2px)}
+  .cert-badge{width:40px;height:40px;border-radius:10px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
+  .cert-name{font-size:14px;font-weight:500;color:var(--text);line-height:1.4;margin-bottom:4px}
+  .cert-issuer{font-size:12px;color:#7F77DD;font-weight:500}
+  .contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+  .contact-info p{font-size:15px;color:var(--muted);line-height:1.7;margin-bottom:28px;font-weight:300}
+  .contact-links{display:flex;flex-direction:column;gap:14px}
+  .contact-link{display:flex;align-items:center;gap:14px;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--border);border-radius:10px;padding:14px 18px;transition:all .2s}
+  .contact-link:hover{border-color:#7F77DD;background:#EEEDFE}
+  .c-icon{width:36px;height:36px;border-radius:8px;background:#EEEDFE;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0}
+  .c-detail span{display:block;font-size:12px;color:var(--muted)}
+  .c-detail strong{font-size:14px;font-weight:500}
+  .contact-form{display:flex;flex-direction:column;gap:14px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  input[type=text],input[type=email],textarea{width:100%;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:12px 14px;font-size:14px;font-family:'DM Sans',sans-serif;color:var(--text);outline:none;transition:border .2s;resize:vertical}
+  input:focus,textarea:focus{border-color:#7F77DD}
+  textarea{min-height:100px}
+  footer{background:#26215C;color:#CECBF6;text-align:center;padding:28px 5%;font-size:13px}
+  footer a{color:#7F77DD;text-decoration:none;margin:0 8px}
+  @media(max-width:720px){
+    #hero{grid-template-columns:1fr;text-align:center}
+    .hero-visual{display:none}
+    .contact-wrap{grid-template-columns:1fr}
+    .form-row{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">AM</div>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-badge">Open to Opportunities</div>
+  </div>
+</nav>
+
+<div id="hero">
+  <div>
+    <div class="hero-tag">Data Analyst &amp; BI Enthusiast</div>
+    <h1 class="hero-name">Anam<br/><span>Maria</span></h1>
+    <p class="hero-tagline">Turning raw data into compelling stories — through dashboards, analytics, and clean code.</p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View Projects</a>
+      <a href="https://github.com/anam-123-a" target="_blank" class="btn-outline">GitHub</a>
+      <a href="https://www.linkedin.com/in/anam-maria-a556bb326" target="_blank" class="btn-outline">LinkedIn</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="avatar-ring">
+      <div class="avatar-inner">AM</div>
+      <div class="float-chip chip1">📊 Power BI</div>
+      <div class="float-chip chip2">🐍 Python</div>
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="sec-label">About Me</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">My Story</h2>
+  <p style="color:var(--muted);font-size:15px;line-height:1.8;max-width:700px;font-weight:300">
+    I'm Anam Maria — a data enthusiast who loves uncovering insights from complex datasets. My journey started with curiosity about numbers and patterns, and evolved into a passion for building interactive dashboards and analytical solutions using Power BI, Excel, SQL, and Python. I believe data has a story to tell — my job is to make that story crystal clear.
+  </p>
+</section>
+
+<section id="skills">
+  <div class="sec-label">Technical Skills</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">Tools &amp; Technologies</h2>
+  <p class="sec-subtitle">Technologies I work with to analyze, visualize, and build.</p>
+  <div class="skills-grid">
+    <div class="skill-card"><div class="skill-icon">📊</div><div class="skill-name">Power BI</div><div class="skill-level">Data Visualization</div></div>
+    <div class="skill-card"><div class="skill-icon">🗄️</div><div class="skill-name">SQL</div><div class="skill-level">Database Querying</div></div>
+    <div class="skill-card"><div class="skill-icon">📗</div><div class="skill-name">Excel</div><div class="skill-level">Advanced Analytics</div></div>
+    <div class="skill-card"><div class="skill-icon">🐍</div><div class="skill-name">Python</div><div class="skill-level">Data Analysis</div></div>
+    <div class="skill-card"><div class="skill-icon">🌐</div><div class="skill-name">HTML</div><div class="skill-level">Web Structure</div></div>
+    <div class="skill-card"><div class="skill-icon">🎨</div><div class="skill-name">CSS</div><div class="skill-level">Styling</div></div>
+    <div class="skill-card"><div class="skill-icon">⚡</div><div class="skill-name">JavaScript</div><div class="skill-level">Interactivity</div></div>
+    <div class="skill-card"><div class="skill-icon">📝</div><div class="skill-name">MS Word</div><div class="skill-level">Documentation</div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="sec-label">Featured Projects</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">My Work</h2>
+  <p class="sec-subtitle">Real-world dashboards and web projects built with data and creativity.</p>
+  <div class="projects-grid">
+
+    <!-- Student Performance -->
+    <div class="project-card">
+      <div class="proj-type">Excel · 2026</div>
+      <div class="proj-title">Student Performance Analysis Dashboard</div>
+      <div><span class="proj-tool">Excel</span><span class="proj-tool">Pivot Tables</span><span class="proj-tool">KPIs</span></div>
+      <ul class="proj-bullets">
+        <li>Interactive dashboard analyzing 500+ student records across demographics, marks &amp; attendance</li>
+        <li>Reduced data errors by 30% through cleaning &amp; preprocessing</li>
+        <li>Branch-wise, subject-wise &amp; gender-wise insights via dynamic charts</li>
+        <li>Identified key gaps across 5+ subjects for data-driven decisions</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/anam-123-a/student-performance-analysis-dashboard" target="_blank">⭐ GitHub</a>
+        <a class="proj-link" href="https://www.linkedin.com/posts/anam-maria-a556bb326_excel-dataanalysis-dashboard-ugcPost-7432087982364459008-9214" target="_blank">💼 LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Streaming Platform -->
+    <div class="project-card">
+      <div class="proj-type">Power BI · 2026</div>
+      <div class="proj-title">Streaming Platform Analytics Dashboard</div>
+      <div><span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Slicers</span></div>
+      <ul class="proj-bullets">
+        <li>Tracked watch hours, genre completion rates &amp; regional user distribution</li>
+        <li>Designed 6+ charts &amp; slicers for multi-dimensional filtering</li>
+        <li>Transformed raw streaming data into actionable visual insights</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/anam-123-a/streaming-platform-analytics-dashboard" target="_blank">⭐ GitHub</a>
+        <a class="proj-link" href="https://www.linkedin.com/posts/anam-maria-a556bb326_powerbi-dataanalytics-share-7421553618614542337-HTcw" target="_blank">💼 LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Sales Performance -->
+    <div class="project-card">
+      <div class="proj-type">Power BI · 2026</div>
+      <div class="proj-title">Sales Performance Dashboard</div>
+      <div><span class="proj-tool">Power BI</span><span class="proj-tool">DAX</span><span class="proj-tool">Excel</span></div>
+      <ul class="proj-bullets">
+        <li>Tracked total sales, tax, quantity &amp; avg unit price across categories</li>
+        <li>DAX measures improved reporting accuracy by 25%</li>
+        <li>Bar charts, pie charts &amp; slicers for stakeholder storytelling</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/anam-123-a/sales-dashboard-analysis" target="_blank">⭐ GitHub</a>
+        <a class="proj-link" href="https://www.linkedin.com/posts/anam-maria-a556bb326_powerbi-datavisualization-businessintelligence-share-7421241670060634112-306v" target="_blank">💼 LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Website Traffic -->
+    <div class="project-card">
+      <div class="proj-type">Power BI · 2026</div>
+      <div class="proj-title">Website Traffic Analysis Dashboard</div>
+      <div><span class="proj-tool">Power BI</span><span class="proj-tool">Traffic Analytics</span></div>
+      <ul class="proj-bullets">
+        <li>Identified Google as primary traffic source across 5+ countries</li>
+        <li>Social traffic showed 40%+ higher bounce rate vs other channels</li>
+        <li>Visualized user behavior, engagement &amp; traffic source breakdown</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/anam-123-a" target="_blank">⭐ GitHub</a>
+        <a class="proj-link" href="https://www.linkedin.com/posts/anam-maria-a556bb326_just-completed-my-power-bi-project-website-share-7447304320049520640-kQB6" target="_blank">💼 LinkedIn</a>
+      </div>
+    </div>
+
+    <!-- Restaurant Website -->
+    <div class="project-card">
+      <div class="proj-type">Web Dev</div>
+      <div class="proj-title">Restaurant Website</div>
+      <div><span class="proj-tool">HTML</span><span class="proj-tool">CSS</span><span class="proj-tool">JavaScript</span><span class="proj-tool">PHP</span></div>
+      <ul class="proj-bullets">
+        <li>Fully functional site with homepage, menu &amp; contact pages</li>
+        <li>PHP backend for dynamic content &amp; 20+ food items display</li>
+        <li>Smooth navigation with responsive layout</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/anam-123-a/restaurant-website-new" target="_blank">⭐ GitHub</a>
+      </div>
+    </div>
+
+    <!-- Puzzle Game -->
+    <div class="project-card">
+      <div class="proj-type">Web Dev</div>
+      <div class="proj-title">Puzzle Game</div>
+      <div><span class="proj-tool">HTML</span><span class="proj-tool">CSS</span></div>
+      <ul class="proj-bullets">
+        <li>Interactive puzzle game with clean, responsive layout</li>
+        <li>User-friendly interface with maintainable, scalable code</li>
+      </ul>
+      <div class="proj-links">
+        <a class="proj-link" href="https://github.com/anam-123-a/puzzle-game-" target="_blank">⭐ GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="sec-label">Achievements</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">Certificates &amp; Recognition</h2>
+  <p class="sec-subtitle">Certifications that validate my data analytics expertise.</p>
+  <div class="cert-grid">
+    <div class="cert-card"><div class="cert-badge">📊</div><div><div class="cert-name">Fundamentals of Data Analytics</div><div class="cert-issuer">Skillsoft</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🌱</div><div><div class="cert-name">Fundamentals of Data Analytics</div><div class="cert-issuer">Infosys Springboard</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🏢</div><div><div class="cert-name">Data Analytics Job Simulation</div><div class="cert-issuer">Deloitte (Forage)</div></div></div>
+    <div class="cert-card"><div class="cert-badge">☁️</div><div><div class="cert-name">Google Cloud Career Launchpad</div><div class="cert-issuer">Data Analytics Track · Google</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🍃</div><div><div class="cert-name">MongoDB Basics for Students</div><div class="cert-issuer">MongoDB</div></div></div>
+    <div class="cert-card"><div class="cert-badge">🤝</div><div><div class="cert-name">Professional Networking for Career Growth</div><div class="cert-issuer">HP Foundation</div></div></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="sec-label">Get In Touch</div>
+  <div class="divider"></div>
+  <h2 class="sec-title">Contact Me</h2>
+  <p class="sec-subtitle">Open to opportunities, collaborations, and conversations.</p>
+  <div class="contact-wrap">
+    <div class="contact-info">
+      <p>I'm always excited to connect with fellow data enthusiasts, potential collaborators, or recruiters. Feel free to reach out — let's build something meaningful together!</p>
+      <div class="contact-links">
+        <a href="mailto:your@email.com" class="contact-link">
+          <div class="c-icon">📧</div>
+          <div class="c-detail"><span>Email</span><strong>your@email.com</strong></div>
+        </a>
+        <a href="https://www.linkedin.com/in/anam-maria-a556bb326" target="_blank" class="contact-link">
+          <div class="c-icon">💼</div>
+          <div class="c-detail"><span>LinkedIn</span><strong>linkedin.com/in/anam-maria</strong></div>
+        </a>
+        <a href="https://github.com/anam-123-a" target="_blank" class="contact-link">
+          <div class="c-icon">🐙</div>
+          <div class="c-detail"><span>GitHub</span><strong>github.com/anam-123-a</strong></div>
+        </a>
+      </div>
+    </div>
+    <div class="contact-form">
+      <div class="form-row">
+        <input type="text" placeholder="Your Name"/>
+        <input type="email" placeholder="Email Address"/>
+      </div>
+      <input type="text" placeholder="Subject"/>
+      <textarea placeholder="Your message..."></textarea>
+      <button class="btn-primary" style="width:fit-content;padding:12px 32px">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 <span style="color:#7F77DD">Anam Maria</span>. All Rights Reserved. ·
+  <a href="https://github.com/anam-123-a" target="_blank">GitHub</a> ·
+  <a href="https://www.linkedin.com/in/anam-maria-a556bb326" target="_blank">LinkedIn</a>
+</footer>
+
+</body>
+</html>
